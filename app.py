@@ -1,4 +1,25 @@
 import streamlit as st
+
+PASSWORD = "1741"
+
+st.set_page_config(page_title="Daily Command Center")
+
+if "authenticated" not in st.session_state:
+    st.session_state.authenticated = False
+
+if not st.session_state.authenticated:
+    st.title("🔒 Protected App")
+    pwd = st.text_input("Masukkan Password", type="password")
+
+    if st.button("Login"):
+        if pwd == PASSWORD:
+            st.session_state.authenticated = True
+            st.experimental_rerun()
+        else:
+            st.error("Password salah")
+
+    st.stop()
+import streamlit as st
 import pandas as pd
 from datetime import date
 import os
